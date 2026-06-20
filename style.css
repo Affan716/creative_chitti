@@ -1,4 +1,4 @@
-/* CSS Variables for easy customization */
+/* CSS Variables */
 :root {
   --primary-color: #4a90e2;
   --hover-color: #357abd;
@@ -14,7 +14,6 @@
   --transition: all 0.3s ease;
 }
 
-/* Reset and base styles */
 * {
   margin: 0;
   padding: 0;
@@ -32,7 +31,6 @@ body {
   padding: 15px;
 }
 
-/* Main title */
 h1 {
   font-size: clamp(2rem, 5vw, 3rem);
   color: var(--text-dark);
@@ -41,7 +39,6 @@ h1 {
   font-weight: bold;
 }
 
-/* Calculator container */
 .calculator {
   background: var(--card-bg);
   border: 1px solid var(--border-color);
@@ -52,13 +49,11 @@ h1 {
   max-width: 600px;
   transition: var(--transition);
 }
-
 .calculator:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }
 
-/* Display screen */
 #display {
   font-size: clamp(1.5rem, 4vw, 2.2rem);
   font-weight: bold;
@@ -73,14 +68,11 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  transition: var(--transition);
 }
-
 #display:hover {
   border-color: var(--primary-color);
 }
 
-/* Buttons container - flexible layout */
 .buttons {
   display: flex;
   flex-wrap: wrap;
@@ -89,7 +81,6 @@ h1 {
   justify-content: center;
 }
 
-/* Button styles */
 button {
   font-family: Arial, sans-serif;
   font-size: clamp(0.9rem, 2.5vw, 1rem);
@@ -105,19 +96,16 @@ button {
   min-width: 80px;
   flex: 0 1 auto;
 }
-
 button:hover {
   background: var(--hover-color);
   transform: translateY(-2px);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
-
 button:active {
   transform: translateY(0);
   box-shadow: var(--shadow);
 }
 
-/* Reset button special styling */
 .reset {
   background: var(--reset-color) !important;
   font-weight: 700;
@@ -125,12 +113,10 @@ button:active {
   padding: 1rem 2rem;
   margin-top: 0.5rem;
 }
-
 .reset:hover {
   background: var(--reset-hover) !important;
 }
 
-/* AI Exercise Section */
 .ai-section {
   background: var(--card-bg);
   border: 1px solid var(--border-color);
@@ -142,7 +128,6 @@ button:active {
   max-width: 600px;
   transition: var(--transition);
 }
-
 .ai-section h2 {
   color: var(--text-dark);
   margin-bottom: 1.5rem;
@@ -173,7 +158,6 @@ button:active {
   justify-content: center;
   flex-wrap: wrap;
 }
-
 .exercise-controls button {
   background: #28a745;
   font-size: clamp(0.85rem, 2vw, 0.95rem);
@@ -181,16 +165,13 @@ button:active {
   min-width: auto;
   flex: none;
 }
-
 .exercise-controls button:hover {
   background: #218838;
 }
-
 #hint-btn {
   background: #ffc107 !important;
   color: #333 !important;
 }
-
 #hint-btn:hover {
   background: #e0a800 !important;
 }
@@ -202,7 +183,6 @@ button:active {
   font-size: clamp(0.9rem, 2.3vw, 1rem);
   line-height: 1.4;
 }
-
 .exercise-feedback .success {
   background: #d4edda;
   border: 1px solid #c3e6cb;
@@ -210,7 +190,6 @@ button:active {
   padding: 1rem;
   border-radius: var(--border-radius);
 }
-
 .exercise-feedback .error {
   background: #f8d7da;
   border: 1px solid #f5c6cb;
@@ -218,7 +197,6 @@ button:active {
   padding: 1rem;
   border-radius: var(--border-radius);
 }
-
 .exercise-feedback .info {
   background: #cce7ff;
   border: 1px solid #99d3ff;
@@ -226,7 +204,6 @@ button:active {
   padding: 1rem;
   border-radius: var(--border-radius);
 }
-
 .exercise-feedback .hint {
   background: #fff3cd;
   border: 1px solid #ffeaa7;
@@ -242,21 +219,50 @@ button:active {
   background: #f8f9fa;
   border-radius: var(--border-radius);
   padding: 0.8rem 1.2rem;
-  font
-
-.exercise-stats {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #f8f9fa;
-  border-radius: var(--border-radius);
-  padding: 0.8rem 1.2rem;
   font-weight: 600;
   color: var(--text-dark);
   font-size: clamp(0.85rem, 2vw, 0.95rem);
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
-/* How it works section */
+/* New: history log */
+.history-log {
+  margin-top: 1rem;
+  max-height: 150px;
+  overflow-y: auto;
+  background: #fafafa;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: 0.5rem 1rem;
+}
+.history-log h4 {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+  color: var(--text-dark);
+}
+#history-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.85rem;
+}
+#history-list li {
+  padding: 0.2rem 0;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+}
+#history-list li:last-child {
+  border-bottom: none;
+}
+.history-success {
+  color: #28a745;
+}
+.history-fail {
+  color: #dc3545;
+}
+
 .how-it-works {
   background: #f9f9f9;
   border: 1px solid var(--border-color);
@@ -267,106 +273,79 @@ button:active {
   color: var(--text-light);
   line-height: 1.6;
   text-align: center;
-  transition: var(--transition);
   max-width: 600px;
 }
-
 .how-it-works:hover {
   border-color: var(--primary-color);
   color: var(--text-dark);
 }
 
-/* Responsive design */
+/* Responsive */
 @media (max-width: 768px) {
-  .calculator {
+  .calculator, .ai-section {
     padding: 1.5rem;
   }
-  
-  .ai-section {
-    padding: 1.5rem;
-  }
-  
   .buttons {
     gap: 0.6rem;
   }
-  
   button {
     min-width: 70px;
     padding: 0.7rem 1rem;
   }
-  
   .reset {
     padding: 0.9rem 1.5rem;
   }
-  
   .exercise-controls {
     flex-direction: column;
   }
-  
   .exercise-controls button {
     width: 100%;
   }
 }
-
 @media (max-width: 600px) {
   .buttons {
     flex-direction: column;
     align-items: stretch;
   }
-  
   button {
     width: 100%;
     min-width: auto;
   }
-  
   .exercise-stats {
     flex-direction: column;
     gap: 0.5rem;
     text-align: center;
   }
 }
-
 @media (max-width: 480px) {
   body {
     padding: 10px;
   }
-  
   .calculator, .ai-section {
     padding: 1rem;
   }
-  
   .how-it-works {
     padding: 1rem;
     margin-top: 1.5rem;
   }
-  
   h1 {
     margin-bottom: 1.5rem;
   }
-  
-  .ai-section h2 {
-    margin-bottom: 1rem;
-  }
 }
-
-/* Horizontal layout option for larger screens */
 @media (min-width: 900px) {
   .buttons {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 1rem;
   }
-  
   button {
     min-width: 120px;
   }
 }
-
-/* Very large screens - 2 rows layout */
 @media (min-width: 1200px) {
   .buttons {
     grid-template-columns: repeat(4, 1fr);
     grid-template-rows: repeat(2, 1fr);
     max-width: 600px;
   }
-}}
+}
